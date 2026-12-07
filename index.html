@@ -716,7 +716,7 @@
       const burstGeometry = new THREE.SphereGeometry(1, 8, 6);
       function burst() {
         for (let i = 0; i < 28; i++) {
-          const piece = new THREE.Mesh(burstGeometry, petalMaterials[i % petalMaterials.length]);
+          const piece = new THREE.Mesh(burstGeometry, petalMaterials[i % petalMaterials.length].clone());
           piece.scale.set(.035 + Math.random() * .025, .07 + Math.random() * .04, .01);
           piece.position.set(heart.position.x + (Math.random() - .5) * .25, heart.position.y + (Math.random() - .5) * .25, .6 + (Math.random() - .5) * .35);
           const angle = Math.random() * Math.PI * 2;
@@ -740,8 +740,8 @@
       const clock = new THREE.Clock();
       function animate() {
         requestAnimationFrame(animate);
-        const elapsed = clock.getElapsedTime();
         const delta = Math.min(clock.getDelta(), .04);
+        const elapsed = clock.elapsedTime;
         heart.rotation.y = Math.sin(elapsed * .34) * .17 + pointer.x * .08;
         heart.rotation.x = Math.cos(elapsed * .28) * .07 - pointer.y * .05;
         heart.position.y = .05 + Math.sin(elapsed * .8) * .08;
